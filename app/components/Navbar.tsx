@@ -13,6 +13,8 @@ import {
   LayoutDashboard,
   Menu,
   X,
+  MessageSquare,
+  ClipboardList,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -31,8 +33,14 @@ export default function Navbar() {
     { href: "/alumni", label: "Alumni", icon: Users },
     { href: "/events", label: "Events", icon: Calendar },
     { href: "/announcements", label: "Announcements", icon: Megaphone },
+    {
+      href: "/complaints",
+      label: user?.role === "ADMIN" ? "Manage Complaints" : "My Complaints",
+      icon: MessageSquare,
+    },
+    { href: "/schedules", label: "Schedule", icon: ClipboardList },
     ...(user?.role === "ADMIN"
-      ? [{ href: "/admin", label: "Admin", icon: LayoutDashboard }]
+      ? [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }]
       : []),
   ];
 

@@ -74,3 +74,46 @@ export interface PaginationData<T> {
     totalPages: number;
   };
 }
+
+export interface Complaint {
+  id: string;
+  subject: string;
+  message: string;
+  status: "PENDING" | "RESOLVED";
+  createdBy: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+  };
+  replies: ComplaintReply[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ComplaintReply {
+  id: string;
+  message: string;
+  repliedBy: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  };
+  createdAt: string;
+}
+
+export interface ServiceSchedule {
+  id: string;
+  title: string;
+  description: string;
+  activityDate: string;
+  location?: string;
+  status: "COMPLETED" | "UPCOMING";
+  createdBy: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  };
+  createdAt: string;
+  updatedAt: string;
+}

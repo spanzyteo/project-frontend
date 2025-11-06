@@ -80,3 +80,28 @@ export const announcementsApi = {
     }),
   deleteAnnouncement: (id: string) => api.delete(`/announcements/${id}`),
 };
+
+// Complaints API
+export const complaintsApi = {
+  getMyComplaints: (params?: any) => api.get("/complaints/my", { params }),
+  getAllComplaints: (params?: any) => api.get("/complaints", { params }),
+  getComplaintById: (id: string) => api.get(`/complaints/${id}`),
+  createComplaint: (data: any) => api.post("/complaints", data),
+  replyToComplaint: (id: string, message: string) =>
+    api.post(`/complaints/${id}/reply`, { message }),
+  updateComplaintStatus: (id: string, status: string) =>
+    api.patch(`/complaints/${id}/status`, { status }),
+  deleteComplaint: (id: string) => api.delete(`/complaints/${id}`),
+};
+
+// Service Schedules API
+export const schedulesApi = {
+  getAllSchedules: (params?: any) => api.get("/schedules", { params }),
+  getUpcomingSchedules: () => api.get("/schedules/upcoming"),
+  getCompletedSchedules: (params?: any) =>
+    api.get("/schedules/completed", { params }),
+  getScheduleById: (id: string) => api.get(`/schedules/${id}`),
+  createSchedule: (data: any) => api.post("/schedules", data),
+  updateSchedule: (id: string, data: any) => api.put(`/schedules/${id}`, data),
+  deleteSchedule: (id: string) => api.delete(`/schedules/${id}`),
+};
